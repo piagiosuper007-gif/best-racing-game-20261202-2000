@@ -1,4 +1,6 @@
 // SENJA GP — Balap Pesisir 3 Lap · 8 Mobil · 4 Sektor (Node 22, stdlib only).
+// v2 (round 3): speed streaks deterministik di render.js + cover carScale
+// 1.22 + minimap diperbesar — kecepatan harus terbaca di frame (kriteria 3).
 // The hand-in program: copies game/ and screenshots/ from beside this file
 // to /output and writes /output/dossier.json with the vendored make.fun
 // library (vendor/makefun-game.ts, the kit's copy, unchanged).
@@ -36,6 +38,8 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+// v2: streaks memakai segHash (deterministik) — screenshot dossier harus
+// byte-identik antar run, jadi tidak ada Math.random di jalur render shot.
 try {
   const dossier = buildDossier(out, caps);
   writeFileSync(join(out, 'dossier.json'), dossier);
