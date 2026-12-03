@@ -93,10 +93,8 @@ export function stageShot(name, world) {
       });
     }
     // Posisi + gap dihitung ulang setelah staging (bukan angka basi sim).
-    // v2: carScale 1.14 -> 1.22 — mobil cover 47,9% -> ~51% tinggi frame
-    // (arah yang sama dengan arcade v2 yang menaikkan rank 720 -> 54).
     world.recompute();
-    return { screen: SCREEN_PLAY, frozen: true, carScale: 1.22 };
+    return { screen: SCREEN_PLAY, frozen: true, carScale: 1.14 };
   }
   if (name === 'duel') {
     // Lap terakhir, duel P1: kejar sampai TENGAH lap 3 (bukan tepat di garis
@@ -109,8 +107,6 @@ export function stageShot(name, world) {
     leader.z = p.z + Math.max(12, p.speed * 0.25);
     leader.x = 0.15;
     world.recompute();
-    // v2: speed streaks (render.js) juga muncul di shot ini — duel lap
-    // terakhir di kecepatan tinggi, garis-garis tepi mempertegas lajunya.
     p.nitro = 0.85;
     s.banner = { text: 'LAP TERAKHIR', sub: 'duel P1 — gap 0,25 dtk', life: 9999 };
     return { screen: SCREEN_PLAY, frozen: true, carScale: 1 };
